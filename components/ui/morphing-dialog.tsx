@@ -1,7 +1,25 @@
 "use client";
 
-import React, { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence, MotionConfig, Transition, Variant } from "motion/react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+
+const subscribeNoop = () => () => {};
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+  MotionStyle,
+  Transition,
+  Variant,
+} from "motion/react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { XIcon } from "lucide-react";
@@ -67,7 +85,7 @@ function MorphingDialog({ children, transition }: MorphingDialogProps) {
 export type MorphingDialogTriggerProps = {
   children: React.ReactNode;
   className?: string;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
   triggerRef?: React.RefObject<HTMLDivElement>;
 };
 
@@ -115,7 +133,7 @@ function MorphingDialogTrigger({
 export type MorphingDialogContentProps = {
   children: React.ReactNode;
   className?: string;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
 };
 
 function MorphingDialogContent({ children, className, style }: MorphingDialogContentProps) {
@@ -195,17 +213,16 @@ function MorphingDialogContent({ children, className, style }: MorphingDialogCon
 export type MorphingDialogContainerProps = {
   children: React.ReactNode;
   className?: string;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
 };
 
 function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
   const { isOpen, uniqueId } = useMorphingDialog();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) return null;
 
@@ -231,7 +248,7 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
 export type MorphingDialogTitleProps = {
   children: React.ReactNode;
   className?: string;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
 };
 
 function MorphingDialogTitle({ children, className, style }: MorphingDialogTitleProps) {
@@ -252,7 +269,7 @@ function MorphingDialogTitle({ children, className, style }: MorphingDialogTitle
 export type MorphingDialogSubtitleProps = {
   children: React.ReactNode;
   className?: string;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
 };
 
 function MorphingDialogSubtitle({ children, className, style }: MorphingDialogSubtitleProps) {
@@ -308,7 +325,7 @@ export type MorphingDialogImageProps = {
   src: string;
   alt: string;
   className?: string;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
 };
 
 function MorphingDialogImage({ src, alt, className, style }: MorphingDialogImageProps) {

@@ -2,10 +2,22 @@
 
 import { cn } from "@/lib/utils";
 import { AnimatePresence, Transition, motion } from "motion/react";
-import { Children, cloneElement, ReactElement, useEffect, useState, useId } from "react";
+import { Children, cloneElement, ReactElement, ReactNode, useState, useId } from "react";
+
+type AnimatedBackgroundChildProps = {
+  "data-id": string;
+  "data-checked"?: string;
+  className?: string;
+  children?: ReactNode;
+  onClick?: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+};
 
 export type AnimatedBackgroundProps = {
-  children: ReactElement<{ "data-id": string }>[] | ReactElement<{ "data-id": string }>;
+  children:
+    | ReactElement<AnimatedBackgroundChildProps>[]
+    | ReactElement<AnimatedBackgroundChildProps>;
   defaultValue?: string;
   onValueChange?: (newActiveId: string | null) => void;
   className?: string;
@@ -21,8 +33,17 @@ export function AnimatedBackground({
   transition,
   enableHover = false,
 }: AnimatedBackgroundProps) {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(defaultValue ?? null);
+  const [prevDefaultValue, setPrevDefaultValue] = useState(defaultValue);
   const uniqueId = useId();
+
+  // Sync with a changed defaultValue during render instead of in an effect.
+  if (defaultValue !== prevDefaultValue) {
+    setPrevDefaultValue(defaultValue);
+    if (defaultValue !== undefined) {
+      setActiveId(defaultValue);
+    }
+  }
 
   const handleSetActiveId = (id: string | null) => {
     setActiveId(id);
@@ -32,13 +53,7 @@ export function AnimatedBackground({
     }
   };
 
-  useEffect(() => {
-    if (defaultValue !== undefined) {
-      setActiveId(defaultValue);
-    }
-  }, [defaultValue]);
-
-  return Children.map(children, (child: any, index) => {
+  return Children.map(children, (child, index) => {
     const id = child.props["data-id"];
 
     const interactionProps = enableHover

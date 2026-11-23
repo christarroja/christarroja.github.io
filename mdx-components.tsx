@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { MDXComponents } from "mdx/types";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
@@ -6,7 +7,14 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Cover: ({ src, alt, caption }: { src: string; alt: string; caption: string }) => {
       return (
         <figure>
-          <img src={src} alt={alt} className="rounded-xl" />
+          <Image
+            src={src}
+            alt={alt}
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="h-auto w-full rounded-xl"
+          />
           <figcaption className="text-center">{caption}</figcaption>
         </figure>
       );

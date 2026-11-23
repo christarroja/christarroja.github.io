@@ -1,78 +1,20 @@
 "use client";
 
 import { motion } from "motion/react";
-import { XIcon } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
 import { Magnetic } from "@/components/ui/magnetic";
-import {
-  MorphingDialog,
-  MorphingDialogTrigger,
-  MorphingDialogContent,
-  MorphingDialogClose,
-  MorphingDialogContainer,
-} from "@/components/ui/morphing-dialog";
+import { ProjectImage, ProjectVideo } from "@/components/sections/project-media";
 
 import {
   PROJECTS,
   WORK_EXPERIENCE,
-  BLOG_POSTS,
+  // BLOG_POSTS,
   EMAIL,
   SOCIAL_LINKS,
   HEADER_INFO,
   SKILLS,
 } from "@/lib/data";
-import Image from "next/image";
 import { VARIANTS_CONTAINER, VARIANTS_SECTION, TRANSITION_SECTION } from "@/lib/animations";
-
-type ProjectVideoProps = {
-  src: string;
-};
-
-function ProjectVideo({ src }: ProjectVideoProps) {
-  return (
-    <MorphingDialog
-      transition={{
-        type: "spring",
-        bounce: 0,
-        duration: 0.3,
-      }}
-    >
-      <MorphingDialogTrigger>
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          className="aspect-video w-full cursor-zoom-in rounded-xl"
-        />
-      </MorphingDialogTrigger>
-      <MorphingDialogContainer>
-        <MorphingDialogContent className="relative aspect-video rounded-2xl bg-zinc-50 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
-          <video
-            src={src}
-            autoPlay
-            loop
-            muted
-            className="aspect-video h-[50vh] w-full rounded-xl md:h-[70vh]"
-          />
-        </MorphingDialogContent>
-        <MorphingDialogClose
-          className="fixed top-6 right-6 h-fit w-fit rounded-full bg-white p-1"
-          variants={{
-            initial: { opacity: 0 },
-            animate: {
-              opacity: 1,
-              transition: { delay: 0.3, duration: 0.1 },
-            },
-            exit: { opacity: 0, transition: { duration: 0 } },
-          }}
-        >
-          <XIcon className="h-5 w-5 text-zinc-500" />
-        </MorphingDialogClose>
-      </MorphingDialogContainer>
-    </MorphingDialog>
-  );
-}
 
 function MagneticSocialLink({ children, link }: { children: React.ReactNode; link: string }) {
   return (
@@ -122,11 +64,11 @@ export default function Personal() {
         <h3 className="mb-5 text-lg font-medium">Work Experience</h3>
         <div className="flex flex-col space-y-2">
           {WORK_EXPERIENCE.map((job, index) => (
-            <a
+            <div
               className="relative overflow-hidden rounded-2xl bg-zinc-300/30 p-[1px] dark:bg-zinc-600/30"
-              href={job.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              // href={job.link}
+              // target="_blank"
+              // rel="noopener noreferrer"
               key={index}
             >
               <Spotlight
@@ -144,7 +86,7 @@ export default function Personal() {
                   </p>
                 </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </motion.section>
@@ -157,15 +99,7 @@ export default function Personal() {
             <div key={index} className="space-y-2">
               <div className="relative rounded-2xl bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950/40 dark:ring-zinc-800/50">
                 {project.video && <ProjectVideo src={project.video} />}
-                {project.image && (
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    className="aspect-video object-cover"
-                    width={400}
-                    height={225}
-                  />
-                )}
+                {project.image && <ProjectImage src={project.image} alt={project.name} />}
               </div>
               <div className="px-1">
                 <a

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
   motion,
+  MotionStyle,
   TargetAndTransition,
   Transition,
   Variant,
@@ -34,7 +35,7 @@ export type TextEffectProps = {
   segmentWrapperClassName?: string;
   containerTransition?: Transition;
   segmentTransition?: Transition;
-  style?: React.CSSProperties;
+  style?: MotionStyle;
 };
 
 const defaultStaggerTimes: Record<PerType, number> = {
@@ -165,7 +166,8 @@ const createVariantsWithTransition = (
 ): Variants => {
   if (!transition) return baseVariants;
 
-  const { exit: _, ...mainTransition } = transition;
+  const mainTransition = { ...transition };
+  delete mainTransition.exit;
 
   return {
     ...baseVariants,
